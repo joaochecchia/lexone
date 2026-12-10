@@ -1,0 +1,82 @@
+# Modelo de configuração do backend. Copie para application.properties (ignorado pelo Git) e preencha.
+# Nenhum segredo real fica no repositório: tudo que é sensível vem de variável de ambiente.
+
+spring.application.name=backend
+server.servlet.context-path=/api
+
+# --- PostgreSQL ---------------------------------------------------------------
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/lexone}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:lexone}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+
+# --- Redis (cache e chat) -----------------------------------------------------
+spring.data.redis.host=${SPRING_DATA_REDIS_HOST:localhost}
+spring.data.redis.port=${SPRING_DATA_REDIS_PORT:6381}
+spring.data.redis.password=${SPRING_DATA_REDIS_PASSWORD:}
+
+server.error.include-message=always
+server.error.include-binding-errors=always
+
+# --- Anexos do chat (S3 ou MinIO) ---------------------------------------------
+spring.servlet.multipart.max-file-size=${CHAT_ATTACHMENT_MAX_FILE_SIZE:10MB}
+spring.servlet.multipart.max-request-size=${CHAT_ATTACHMENT_MAX_REQUEST_SIZE:50MB}
+storage.s3.bucket=${STORAGE_S3_BUCKET:lexone-chat-attachments}
+storage.s3.region=${STORAGE_S3_REGION:us-east-1}
+storage.s3.endpoint=${STORAGE_S3_ENDPOINT:http://localhost:9000}
+storage.s3.access-key=${STORAGE_S3_ACCESS_KEY}
+storage.s3.secret-key=${STORAGE_S3_SECRET_KEY}
+storage.s3.path-style-access=${STORAGE_S3_PATH_STYLE_ACCESS:true}
+storage.s3.create-bucket=${STORAGE_S3_CREATE_BUCKET:true}
+storage.s3.max-file-size-bytes=${CHAT_ATTACHMENT_MAX_FILE_SIZE_BYTES:10485760}
+storage.s3.max-files=${CHAT_ATTACHMENT_MAX_FILES:5}
+storage.s3.image-analysis-timeout-seconds=${CHAT_ATTACHMENT_IMAGE_ANALYSIS_TIMEOUT_SECONDS:45}
+
+# --- Usuários iniciais (ADMIN e DONO) -----------------------------------------
+# Ligue só no primeiro deploy, troque as senhas e desligue em seguida.
+app.bootstrap.default-users.enabled=${APP_BOOTSTRAP_ENABLED:false}
+app.bootstrap.admin.email=${APP_BOOTSTRAP_ADMIN_EMAIL:admin@lexone.local}
+app.bootstrap.admin.password=${APP_BOOTSTRAP_ADMIN_PASSWORD}
+app.bootstrap.admin.name=Administrador Lexone
+app.bootstrap.dono.email=${APP_BOOTSTRAP_DONO_EMAIL:dono@lexone.local}
+app.bootstrap.dono.password=${APP_BOOTSTRAP_DONO_PASSWORD}
+app.bootstrap.dono.name=Dono Lexone
+app.bootstrap.dono.phone=(11) 99999-9999
+app.bootstrap.escritorio.name=Lexone Advocacia
+app.bootstrap.escritorio.cnpj=00.000.000/0001-00
+app.bootstrap.escritorio.phone=(11) 99999-9999
+app.bootstrap.escritorio.email=contato@lexone.local
+
+# --- Segurança ----------------------------------------------------------------
+# Gere com: openssl rand -base64 48
+backend.security.secret=${JWT_SECRET}
+
+# --- IA (respostas assistidas no chat) ----------------------------------------
+openai.api.key=${OPENAI_API_KEY}
+
+# --- E-mail (códigos de verificação) ------------------------------------------
+spring.mail.host=${SPRING_MAIL_HOST:smtp.gmail.com}
+spring.mail.port=587
+spring.mail.username=${SPRING_MAIL_USERNAME}
+spring.mail.password=${SPRING_MAIL_PASSWORD}
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+# --- SMS (Twilio) -------------------------------------------------------------
+twilio.account.sid=${TWILIO_ACCOUNT_SID:}
+twilio.auth.token=${TWILIO_AUTH_TOKEN:}
+twilio.phone.number=${TWILIO_PHONE_NUMBER:}
+
+# --- Pagamentos (Pagar.me), desligados por padrão ------------------------------
+app.payment.enabled=${APP_PAYMENT_ENABLED:false}
+pagarme.api.key=${PAGARME_API_KEY:}
+pagarme.webhook.secret=${PAGARME_WEBHOOK_SECRET:}
+pagarme.plano.basico.mensal=${PAGARME_PLANO_BASICO_MENSAL:}
+pagarme.plano.basico.anual=${PAGARME_PLANO_BASICO_ANUAL:}
+pagarme.plano.premium.mensal=${PAGARME_PLANO_PREMIUM_MENSAL:}
+pagarme.plano.premium.anual=${PAGARME_PLANO_PREMIUM_ANUAL:}
+pagarme.plano.empresarial.mensal=${PAGARME_PLANO_EMPRESARIAL_MENSAL:}
+pagarme.plano.empresarial.anual=${PAGARME_PLANO_EMPRESARIAL_ANUAL:}
